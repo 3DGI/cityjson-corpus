@@ -2,12 +2,10 @@ from __future__ import annotations
 
 import json
 
-from jsonschema import Draft202012Validator
-
 from corpus_cases import (
     ACQUISITION_SCHEMA_PATH,
-    CATALOG_PATH,
     CASE_SCHEMA_PATH,
+    CATALOG_PATH,
     INVARIANTS_SCHEMA_PATH,
     PROFILE_SCHEMA_PATH,
     ROOT,
@@ -15,6 +13,7 @@ from corpus_cases import (
     load_json_object,
     render_catalog_text,
 )
+from jsonschema import Draft202012Validator
 
 
 def load_schema(path) -> dict[str, object]:

@@ -1,19 +1,21 @@
 {
   "dataset": "3DBAG",
   "id": "io_3dbag_jsonl",
-  "license": "Use the upstream 3DBAG license terms until the corpus release metadata is published.",
+  "license": "CC-BY-4.0",
   "notes": "The same real-geometry 3DBAG slice packaged as JSONL. This is a stream-oriented layout case for record-by-record parsing, framing overhead, and streaming memory behavior.",
   "outputs": [
     {
-      "derivation": "exported",
+      "attribution": "3D BAG by the 3D Geoinformation group, TU Delft, derived from BAG (Kadaster) and AHN (Rijkswaterstaat), licensed under CC BY 4.0 (https://docs.3dbag.nl/en/copyright/).",
       "byte_size": null,
       "checksum": null,
+      "derivation": "exported",
       "derived_from": [
         "artifacts/acquired/3dbag/v20250903/10-758-50.city.json"
       ],
+      "license": "CC-BY-4.0",
       "path": "artifacts/acquired/3dbag/v20250903/10-758-50.city.jsonl",
-      "published": true,
       "producer": "cjio",
+      "redistributable": true,
       "representation": "jsonl",
       "validation_role": "benchmark-only"
     }
@@ -28,5 +30,5 @@
   "status": "published",
   "upstream_url": "https://data.3dbag.nl/v20250903/",
   "upstream_version": "2025.09.03",
-  "version": 2
+  "version": 3
 }

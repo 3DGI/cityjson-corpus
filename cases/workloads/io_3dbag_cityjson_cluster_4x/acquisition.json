@@ -1,22 +1,24 @@
 {
   "dataset": "3DBAG",
   "id": "io_3dbag_cityjson_cluster_4x",
-  "license": "Use the upstream 3DBAG license terms until the corpus release metadata is published.",
+  "license": "CC-BY-4.0",
   "notes": "Merged real-geometry 3DBAG workload built from four contiguous tiles in the published v20250903 release. It extends the monolithic CityJSON workload to a larger, still realistic memory and cache stress case.",
   "outputs": [
     {
-      "derivation": "merged",
+      "attribution": "3D BAG by the 3D Geoinformation group, TU Delft, derived from BAG (Kadaster) and AHN (Rijkswaterstaat), licensed under CC BY 4.0 (https://docs.3dbag.nl/en/copyright/).",
       "byte_size": null,
       "checksum": null,
+      "derivation": "merged",
       "derived_from": [
         "artifacts/acquired/3dbag/v20250903/10-758-50.city.json",
         "artifacts/acquired/3dbag/v20250903/10-756-48.city.json",
         "artifacts/acquired/3dbag/v20250903/10-756-50.city.json",
         "artifacts/acquired/3dbag/v20250903/10-758-48.city.json"
       ],
+      "license": "CC-BY-4.0",
       "path": "artifacts/acquired/3dbag/v20250903/cluster_4x.city.json",
-      "published": true,
       "producer": "cjio",
+      "redistributable": true,
       "representation": "cityjson",
       "validation_role": "benchmark-only"
     }
@@ -32,5 +34,5 @@
   "status": "published",
   "upstream_url": "https://data.3dbag.nl/v20250903/",
   "upstream_version": "2025.09.03",
-  "version": 2
+  "version": 3
 }

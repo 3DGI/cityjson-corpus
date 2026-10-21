@@ -15,6 +15,8 @@ python="${CORPUS_PYTHON:-python3}"
 artifact_helper="${repo_dir}/scripts/cityjson_artifacts.py"
 metadata_path="${output_root}/metadata.json"
 manifest_path="${output_root}/manifest.json"
+output_license="${CORPUS_3DBAG_LICENSE:-CC-BY-4.0}"
+output_attribution="${CORPUS_3DBAG_ATTRIBUTION:-3D BAG by the 3D Geoinformation group, TU Delft, derived from BAG (Kadaster) and AHN (Rijkswaterstaat), licensed under CC BY 4.0 (https://docs.3dbag.nl/en/copyright/).}"
 export PYTHONHASHSEED="${CORPUS_PYTHONHASHSEED:-0}"
 
 for tool in curl gunzip jq uvx "${python}"; do
@@ -121,6 +123,8 @@ outputs_json="$(
       --argjson case_ids "${case_ids_json}" \
       --argjson derived_from "${derived_from_json}" \
       --argjson descriptor "${descriptor_json}" \
+      --arg output_license "${output_license}" \
+      --arg output_attribution "${output_attribution}" \
       '
       $descriptor
       + {
@@ -130,7 +134,9 @@ outputs_json="$(
           derivation: $derivation,
           validation_role: $validation_role,
           case_ids: $case_ids,
-          published: true
+          redistributable: true,
+          license: $output_license,
+          attribution: $output_attribution
         }
       + (if $derived_from | length > 0 then {derived_from: $derived_from} else {} end)
       '

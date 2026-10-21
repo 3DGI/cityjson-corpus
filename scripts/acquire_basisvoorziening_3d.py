@@ -16,7 +16,6 @@ from urllib.parse import urljoin
 
 from cityjson_artifacts import describe_artifact
 
-
 JsonObject = dict[str, object]
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,6 +24,11 @@ DEFAULT_TILE_SLUG = "84000_450000"
 DEFAULT_API_URL = (
     "https://api.pdok.nl/kadaster/3d-basisvoorziening/ogc/v1/collections/"
     "basisbestand_gebouwen_terreinen/items?f=json&limit=1000"
+)
+DEFAULT_LICENSE = "CC-BY-4.0"
+DEFAULT_ATTRIBUTION = (
+    "3D Basisvoorziening by Kadaster, provided through PDOK, licensed under "
+    "CC BY 4.0 (https://api.pdok.nl/kadaster/3d-basisvoorziening/ogc/v1)."
 )
 
 
@@ -251,7 +255,9 @@ def build_outputs_json(
             "derivation": "acquired",
             "validation_role": "canonical",
             "case_ids": ["io_basisvoorziening_3d_cityjson"],
-            "published": True,
+            "redistributable": True,
+            "license": DEFAULT_LICENSE,
+            "attribution": DEFAULT_ATTRIBUTION,
         }
     ]
 

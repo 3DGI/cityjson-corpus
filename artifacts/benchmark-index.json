@@ -1,0 +1,393 @@
+{
+  "case_count": 12,
+  "catalog": "catalog/cases.json",
+  "catalog_case_count": 53,
+  "generated_cases": [
+    {
+      "artifact_mode": "generated",
+      "artifact_paths": {
+        "generated": "artifacts/generated/stress_attribute_heavy_heterogenous.city.json",
+        "profile": "cases/workloads/stress_attribute_heavy_heterogenous/profile.json"
+      },
+      "artifacts": [
+        {
+          "derivation": "materialized",
+          "derived_from": [
+            "/home/balazs/Development/cityjson-corpus/cases/workloads/stress_attribute_heavy_heterogenous/profile.json"
+          ],
+          "path": "/home/balazs/Development/cityjson-corpus/artifacts/generated/stress_attribute_heavy_heterogenous.city.json",
+          "producer": "cityjson-fake",
+          "representation": "cityjson",
+          "validation_role": "canonical"
+        }
+      ],
+      "assertions": [
+        "attributes_preserved",
+        "bottleneck_shape_visible"
+      ],
+      "canonical_artifact": "/home/balazs/Development/cityjson-corpus/artifacts/generated/stress_attribute_heavy_heterogenous.city.json",
+      "documentation": null,
+      "family": "stress",
+      "id": "stress_attribute_heavy_heterogenous",
+      "invariants": "cases/workloads/stress_attribute_heavy_heterogenous/invariants.json",
+      "layer": "workload",
+      "representation": "cityjson",
+      "source_kind": "synthetic"
+    },
+    {
+      "artifact_mode": "generated",
+      "artifact_paths": {
+        "generated": "artifacts/generated/stress_attribute_heavy_homogenous.city.json",
+        "profile": "cases/workloads/stress_attribute_heavy_homogenous/profile.json"
+      },
+      "artifacts": [
+        {
+          "derivation": "materialized",
+          "derived_from": [
+            "/home/balazs/Development/cityjson-corpus/cases/workloads/stress_attribute_heavy_homogenous/profile.json"
+          ],
+          "path": "/home/balazs/Development/cityjson-corpus/artifacts/generated/stress_attribute_heavy_homogenous.city.json",
+          "producer": "cityjson-fake",
+          "representation": "cityjson",
+          "validation_role": "canonical"
+        }
+      ],
+      "assertions": [
+        "attributes_preserved",
+        "attribute_types_consistent_per_key",
+        "bottleneck_shape_visible"
+      ],
+      "canonical_artifact": "/home/balazs/Development/cityjson-corpus/artifacts/generated/stress_attribute_heavy_homogenous.city.json",
+      "documentation": null,
+      "family": "stress",
+      "id": "stress_attribute_heavy_homogenous",
+      "invariants": "cases/workloads/stress_attribute_heavy_homogenous/invariants.json",
+      "layer": "workload",
+      "representation": "cityjson",
+      "source_kind": "synthetic"
+    },
+    {
+      "artifact_mode": "generated",
+      "artifact_paths": {
+        "generated": "artifacts/generated/stress_boundary_heavy.city.json",
+        "profile": "cases/workloads/stress_boundary_heavy/profile.json"
+      },
+      "artifacts": [
+        {
+          "derivation": "materialized",
+          "derived_from": [
+            "/home/balazs/Development/cityjson-corpus/cases/workloads/stress_boundary_heavy/profile.json"
+          ],
+          "path": "/home/balazs/Development/cityjson-corpus/artifacts/generated/stress_boundary_heavy.city.json",
+          "producer": "cityjson-fake",
+          "representation": "cityjson",
+          "validation_role": "canonical"
+        }
+      ],
+      "assertions": [
+        "boundary_nesting_preserved",
+        "bottleneck_shape_visible"
+      ],
+      "canonical_artifact": "/home/balazs/Development/cityjson-corpus/artifacts/generated/stress_boundary_heavy.city.json",
+      "documentation": null,
+      "family": "stress",
+      "id": "stress_boundary_heavy",
+      "invariants": "cases/workloads/stress_boundary_heavy/invariants.json",
+      "layer": "workload",
+      "representation": "cityjson",
+      "source_kind": "synthetic"
+    },
+    {
+      "artifact_mode": "generated",
+      "artifact_paths": {
+        "generated": "artifacts/generated/stress_geometry_heavy.city.json",
+        "profile": "cases/workloads/stress_geometry_heavy/profile.json"
+      },
+      "artifacts": [
+        {
+          "derivation": "materialized",
+          "derived_from": [
+            "/home/balazs/Development/cityjson-corpus/cases/workloads/stress_geometry_heavy/profile.json"
+          ],
+          "path": "/home/balazs/Development/cityjson-corpus/artifacts/generated/stress_geometry_heavy.city.json",
+          "producer": "cityjson-fake",
+          "representation": "cityjson",
+          "validation_role": "canonical"
+        }
+      ],
+      "assertions": [
+        "all_geometries_preserved",
+        "bottleneck_shape_visible"
+      ],
+      "canonical_artifact": "/home/balazs/Development/cityjson-corpus/artifacts/generated/stress_geometry_heavy.city.json",
+      "documentation": null,
+      "family": "stress",
+      "id": "stress_geometry_heavy",
+      "invariants": "cases/workloads/stress_geometry_heavy/invariants.json",
+      "layer": "workload",
+      "representation": "cityjson",
+      "source_kind": "synthetic"
+    },
+    {
+      "artifact_mode": "generated",
+      "artifact_paths": {
+        "generated": "artifacts/generated/stress_hierarchy_heavy.city.json",
+        "profile": "cases/workloads/stress_hierarchy_heavy/profile.json"
+      },
+      "artifacts": [
+        {
+          "derivation": "materialized",
+          "derived_from": [
+            "/home/balazs/Development/cityjson-corpus/cases/workloads/stress_hierarchy_heavy/profile.json"
+          ],
+          "path": "/home/balazs/Development/cityjson-corpus/artifacts/generated/stress_hierarchy_heavy.city.json",
+          "producer": "cityjson-fake",
+          "representation": "cityjson",
+          "validation_role": "canonical"
+        }
+      ],
+      "assertions": [
+        "hierarchy_preserved",
+        "bottleneck_shape_visible"
+      ],
+      "canonical_artifact": "/home/balazs/Development/cityjson-corpus/artifacts/generated/stress_hierarchy_heavy.city.json",
+      "documentation": null,
+      "family": "stress",
+      "id": "stress_hierarchy_heavy",
+      "invariants": "cases/workloads/stress_hierarchy_heavy/invariants.json",
+      "layer": "workload",
+      "representation": "cityjson",
+      "source_kind": "synthetic"
+    },
+    {
+      "artifact_mode": "generated",
+      "artifact_paths": {
+        "generated": "artifacts/generated/stress_resource_heavy.city.json",
+        "profile": "cases/workloads/stress_resource_heavy/profile.json"
+      },
+      "artifacts": [
+        {
+          "derivation": "materialized",
+          "derived_from": [
+            "/home/balazs/Development/cityjson-corpus/cases/workloads/stress_resource_heavy/profile.json"
+          ],
+          "path": "/home/balazs/Development/cityjson-corpus/artifacts/generated/stress_resource_heavy.city.json",
+          "producer": "cityjson-fake",
+          "representation": "cityjson",
+          "validation_role": "canonical"
+        }
+      ],
+      "assertions": [
+        "appearance_preserved",
+        "semantics_preserved",
+        "bottleneck_shape_visible"
+      ],
+      "canonical_artifact": "/home/balazs/Development/cityjson-corpus/artifacts/generated/stress_resource_heavy.city.json",
+      "documentation": null,
+      "family": "stress",
+      "id": "stress_resource_heavy",
+      "invariants": "cases/workloads/stress_resource_heavy/invariants.json",
+      "layer": "workload",
+      "representation": "cityjson",
+      "source_kind": "synthetic"
+    },
+    {
+      "artifact_mode": "generated",
+      "artifact_paths": {
+        "generated": "artifacts/generated/stress_vertex_heavy.city.json",
+        "profile": "cases/workloads/stress_vertex_heavy/profile.json"
+      },
+      "artifacts": [
+        {
+          "derivation": "materialized",
+          "derived_from": [
+            "/home/balazs/Development/cityjson-corpus/cases/workloads/stress_vertex_heavy/profile.json"
+          ],
+          "path": "/home/balazs/Development/cityjson-corpus/artifacts/generated/stress_vertex_heavy.city.json",
+          "producer": "cityjson-fake",
+          "representation": "cityjson",
+          "validation_role": "canonical"
+        }
+      ],
+      "assertions": [
+        "vertex_count_preserved",
+        "bottleneck_shape_visible"
+      ],
+      "canonical_artifact": "/home/balazs/Development/cityjson-corpus/artifacts/generated/stress_vertex_heavy.city.json",
+      "documentation": null,
+      "family": "stress",
+      "id": "stress_vertex_heavy",
+      "invariants": "cases/workloads/stress_vertex_heavy/invariants.json",
+      "layer": "workload",
+      "representation": "cityjson",
+      "source_kind": "synthetic"
+    }
+  ],
+  "generator": {
+    "cargo_manifest": "/home/balazs/Development/cityjson-corpus/../cityjson-rs/crates/cityjson-fake/Cargo.toml",
+    "manifest_schema": "https://github.com/3DGI/cityjson-fake/blob/main/src/data/cityjson-fake-manifest.schema.json",
+    "tool": "cityjson-fake"
+  },
+  "other_cases": [
+    {
+      "artifact_mode": "acquired",
+      "artifact_paths": {
+        "acquisition": "cases/workloads/io_3dbag_cityjson/acquisition.json"
+      },
+      "artifacts": [
+        {
+          "byte_size": null,
+          "checksum": null,
+          "derivation": "acquired",
+          "path": "/home/balazs/Development/cityjson-corpus/artifacts/acquired/3dbag/v20250903/10-758-50.city.json",
+          "producer": "upstream",
+          "published": true,
+          "representation": "cityjson",
+          "validation_role": "canonical"
+        }
+      ],
+      "assertions": [
+        "object_count_preserved",
+        "bbox_stable"
+      ],
+      "canonical_artifact": "/home/balazs/Development/cityjson-corpus/artifacts/acquired/3dbag/v20250903/10-758-50.city.json",
+      "documentation": null,
+      "family": "io",
+      "id": "io_3dbag_cityjson",
+      "layer": "workload",
+      "representation": "cityjson",
+      "source_kind": "real-geometry"
+    },
+    {
+      "artifact_mode": "acquired",
+      "artifact_paths": {
+        "acquisition": "cases/workloads/io_3dbag_cityjson_cluster_4x/acquisition.json"
+      },
+      "artifacts": [
+        {
+          "byte_size": null,
+          "checksum": null,
+          "derivation": "merged",
+          "derived_from": [
+            "/home/balazs/Development/cityjson-corpus/artifacts/acquired/3dbag/v20250903/10-758-50.city.json",
+            "/home/balazs/Development/cityjson-corpus/artifacts/acquired/3dbag/v20250903/10-756-48.city.json",
+            "/home/balazs/Development/cityjson-corpus/artifacts/acquired/3dbag/v20250903/10-756-50.city.json",
+            "/home/balazs/Development/cityjson-corpus/artifacts/acquired/3dbag/v20250903/10-758-48.city.json"
+          ],
+          "path": "/home/balazs/Development/cityjson-corpus/artifacts/acquired/3dbag/v20250903/cluster_4x.city.json",
+          "producer": "cjio",
+          "published": true,
+          "representation": "cityjson",
+          "validation_role": "benchmark-only"
+        }
+      ],
+      "assertions": [
+        "object_count_preserved",
+        "bbox_stable"
+      ],
+      "canonical_artifact": null,
+      "documentation": null,
+      "family": "io",
+      "id": "io_3dbag_cityjson_cluster_4x",
+      "layer": "workload",
+      "representation": "cityjson",
+      "source_kind": "real-geometry"
+    },
+    {
+      "artifact_mode": "acquired",
+      "artifact_paths": {
+        "acquisition": "cases/workloads/io_3dbag_feature_files/acquisition.json"
+      },
+      "artifacts": [
+        {
+          "byte_size": null,
+          "checksum": null,
+          "derivation": "materialized",
+          "derived_from": [
+            "/home/balazs/Development/cityjson-corpus/artifacts/acquired/3dbag/v20250903/10-758-50.city.jsonl"
+          ],
+          "path": "/home/balazs/Development/cityjson-corpus/artifacts/acquired/3dbag/v20250903/10-758-50.feature-files",
+          "producer": "cityjson-corpus",
+          "published": true,
+          "representation": "feature-files",
+          "validation_role": "benchmark-only"
+        }
+      ],
+      "assertions": [
+        "file_count_preserved",
+        "layout_stable"
+      ],
+      "canonical_artifact": null,
+      "documentation": null,
+      "family": "io",
+      "id": "io_3dbag_feature_files",
+      "layer": "workload",
+      "representation": "feature-files",
+      "source_kind": "real-geometry"
+    },
+    {
+      "artifact_mode": "acquired",
+      "artifact_paths": {
+        "acquisition": "cases/workloads/io_3dbag_jsonl/acquisition.json"
+      },
+      "artifacts": [
+        {
+          "byte_size": null,
+          "checksum": null,
+          "derivation": "exported",
+          "derived_from": [
+            "/home/balazs/Development/cityjson-corpus/artifacts/acquired/3dbag/v20250903/10-758-50.city.json"
+          ],
+          "path": "/home/balazs/Development/cityjson-corpus/artifacts/acquired/3dbag/v20250903/10-758-50.city.jsonl",
+          "producer": "cjio",
+          "published": true,
+          "representation": "jsonl",
+          "validation_role": "benchmark-only"
+        }
+      ],
+      "assertions": [
+        "record_count_preserved",
+        "stream_boundaries_stable"
+      ],
+      "canonical_artifact": null,
+      "documentation": null,
+      "family": "io",
+      "id": "io_3dbag_jsonl",
+      "layer": "workload",
+      "representation": "jsonl",
+      "source_kind": "real-geometry"
+    },
+    {
+      "artifact_mode": "acquired",
+      "artifact_paths": {
+        "acquisition": "cases/workloads/io_basisvoorziening_3d_cityjson/acquisition.json"
+      },
+      "artifacts": [
+        {
+          "byte_size": null,
+          "checksum": null,
+          "derivation": "acquired",
+          "path": "/home/balazs/Development/cityjson-corpus/artifacts/acquired/basisvoorziening-3d/2022/3d_volledig_84000_450000.city.json",
+          "producer": "upstream",
+          "published": true,
+          "representation": "cityjson",
+          "validation_role": "canonical"
+        }
+      ],
+      "assertions": [
+        "object_count_preserved",
+        "bbox_stable"
+      ],
+      "canonical_artifact": "/home/balazs/Development/cityjson-corpus/artifacts/acquired/basisvoorziening-3d/2022/3d_volledig_84000_450000.city.json",
+      "documentation": null,
+      "family": "io",
+      "id": "io_basisvoorziening_3d_cityjson",
+      "layer": "workload",
+      "representation": "cityjson",
+      "source_kind": "real-geometry"
+    }
+  ],
+  "output_dir": "/home/balazs/Development/cityjson-corpus/artifacts/generated",
+  "purpose": "Derived case index for the shared CityJSON corpus. Source of truth lives under cases/.",
+  "version": 2
+}

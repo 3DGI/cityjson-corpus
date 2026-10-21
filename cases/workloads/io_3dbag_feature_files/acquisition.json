@@ -1,19 +1,21 @@
 {
   "dataset": "3DBAG",
   "id": "io_3dbag_feature_files",
-  "license": "Use the upstream 3DBAG license terms until the corpus release metadata is published.",
+  "license": "CC-BY-4.0",
   "notes": "The same real-geometry 3DBAG slice split into one file per feature. This is a filesystem-heavy layout case for open/close overhead, metadata lookup, and random-access behavior.",
   "outputs": [
     {
-      "derivation": "materialized",
+      "attribution": "3D BAG by the 3D Geoinformation group, TU Delft, derived from BAG (Kadaster) and AHN (Rijkswaterstaat), licensed under CC BY 4.0 (https://docs.3dbag.nl/en/copyright/).",
       "byte_size": null,
       "checksum": null,
+      "derivation": "materialized",
       "derived_from": [
         "artifacts/acquired/3dbag/v20250903/10-758-50.city.jsonl"
       ],
+      "license": "CC-BY-4.0",
       "path": "artifacts/acquired/3dbag/v20250903/10-758-50.feature-files",
-      "published": true,
       "producer": "cityjson-corpus",
+      "redistributable": true,
       "representation": "feature-files",
       "validation_role": "benchmark-only"
     }
@@ -29,5 +31,5 @@
   "status": "published",
   "upstream_url": "https://data.3dbag.nl/v20250903/",
   "upstream_version": "2025.09.03",
-  "version": 2
+  "version": 3
 }

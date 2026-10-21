@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cityjson-corpus — presentation mockups</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #203846; background: #edf2f3; font: 16px/1.6 system-ui, sans-serif; }
+    main { max-width: 1156px; margin: auto; padding: 28px; }
+    h1 { line-height: 1.2; font-size: clamp(25px, 4vw, 36px); }
+    a { color: #176558; text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid #a54b18; outline-offset: 4px; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 24px 0; }
+    figure { margin: 26px 0; scroll-margin-top: 20px; }
+    img { display: block; width: 100%; height: auto; border: 1px solid #ced8df; border-radius: 8px; background: white; }
+    figcaption { padding: 8px 2px; color: #526b78; }
+    @media print {
+      body { background: white; }
+      main { padding: 0; }
+      nav { display: none; }
+      figure { break-inside: avoid; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Five ways to explore cityjson-corpus</h1>
+    <p>Simple interface proposals and a shared case page. These are schematic illustrations, not an implemented application. Read the <a href="../../presentation-and-visualisation-proposals.md">full design report</a> for journeys, tradeoffs, evidence, and recommendations.</p>
+    <nav aria-label="Mockup navigation">
+      <a href="#library">Case library</a>
+      <a href="#concepts">Concept atlas</a>
+      <a href="#compare">Comparison workbench</a>
+      <a href="#datasets">Dataset atlas</a>
+      <a href="#guided">Guided paths</a>
+      <a href="#case">Shared case page</a>
+    </nav>
+  </header>
+  <figure id="library">
+    <img src="01-case-library.svg" width="1100" height="650" alt="Case library filtered to hierarchy-preservation tasks, showing a compact 3DBAG operations case and its expected behaviour.">
+    <figcaption>A. The recommended main workspace: find, understand, and select cases.</figcaption>
+  </figure>
+  <figure id="concepts">
+    <img src="02-concept-atlas.svg" width="1100" height="650" alt="Concept atlas connecting a boundary index of 99 to a missing vertex, explaining the expected rejection.">
+    <figcaption>B. Connect CityJSON concepts to source excerpts and small structural diagrams.</figcaption>
+  </figure>
+  <figure id="compare">
+    <img src="03-comparison-workbench.svg" width="1100" height="650" alt="Comparison of homogeneous and heterogeneous attribute profiles, including seed and null-policy differences. No benchmark results are claimed.">
+    <figcaption>C. Understand what differs before interpreting performance.</figcaption>
+  </figure>
+  <figure id="datasets">
+    <img src="04-dataset-atlas.svg" width="1100" height="650" alt="Schematic 3DBAG tile selection with derivations to JSONL, feature files, and a compact operation subset, labelled by artifact role.">
+    <figcaption>D. Explore the source, spatial selection, layout alternatives, and provenance together.</figcaption>
+  </figure>
+  <figure id="guided">
+    <img src="05-guided-paths.svg" width="1100" height="650" alt="Proposed four-case reader starter path with editable selections and revision-pinned export information.">
+    <figcaption>E. Help new users choose a useful starting selection.</figcaption>
+  </figure>
+  <figure id="case">
+    <img src="06-shared-case-page.svg" width="1100" height="650" alt="Shared operation case page with expected checks, a structure tree, a schematic geometry preview, and acquisition details. No run is attached.">
+    <figcaption>Shared detail page. Every discovery route leads to the same case identity and expectations.</figcaption>
+  </figure>
+</main>
+</body>
+</html>

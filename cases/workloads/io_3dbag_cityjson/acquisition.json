@@ -1,16 +1,18 @@
 {
   "dataset": "3DBAG",
   "id": "io_3dbag_cityjson",
-  "license": "Use the upstream 3DBAG license terms until the corpus release metadata is published.",
+  "license": "CC-BY-4.0",
   "notes": "Monolithic real-geometry 3DBAG case stored as a whole CityJSON file. It is acquired by the shared corpus repo and consumed directly by downstream benchmarks.",
   "outputs": [
     {
-      "derivation": "acquired",
+      "attribution": "3D BAG by the 3D Geoinformation group, TU Delft, derived from BAG (Kadaster) and AHN (Rijkswaterstaat), licensed under CC BY 4.0 (https://docs.3dbag.nl/en/copyright/).",
       "byte_size": null,
       "checksum": null,
+      "derivation": "acquired",
+      "license": "CC-BY-4.0",
       "path": "artifacts/acquired/3dbag/v20250903/10-758-50.city.json",
-      "published": true,
       "producer": "upstream",
+      "redistributable": true,
       "representation": "cityjson",
       "validation_role": "canonical"
     }
@@ -25,5 +27,5 @@
   "status": "published",
   "upstream_url": "https://data.3dbag.nl/v20250903/",
   "upstream_version": "2025.09.03",
-  "version": 2
+  "version": 3
 }

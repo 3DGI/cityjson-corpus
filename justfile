@@ -24,12 +24,11 @@ cjval:
     @echo "{{BOLD}}Running cjval on conformance cases...{{NORMAL}}"
     @status=0; while IFS= read -r -d '' file; do basename="$(basename "$file")"; output="$(cjval -q -e schemas/cityjson/noise.ext.json "$file" 2>&1)"; printf "%s %s\n" "$output" "$basename"; case "$output" in *"❌ File is invalid"*) status=1 ;; esac; done < <(find cases/conformance/v2_0 -type f -name '*.city.json' -print0); exit "$status"
 
-# Rewrite catalog/cases.json and artifacts/correctness-index.json from cases/.
+# Rewrite catalog/cases.json from cases/.
 sync-catalog:
     uv run python ./scripts/render_case_catalog.py
-    uv run python ./scripts/render_correctness_index.py
 
-# Materialize synthetic workloads into artifacts/generated/ and write artifacts/benchmark-index.json.
+# Materialize every generated case into artifacts/generated/.
 generate-data:
     ./scripts/generate_data.sh
     just _cjval-generated
@@ -47,12 +46,21 @@ acquire-3dbag:
 acquire-basisvoorziening-3d:
     uv run python ./scripts/acquire_basisvoorziening_3d.py
 
-# Remove generated workload data, acquired artifacts, derived indexes, generated docs pages, and the built site.
+# Build a complete release snapshot for VERSION into OUTPUT.
+build-release VERSION OUTPUT:
+    @echo "{{BOLD}}Validating case tree...{{NORMAL}}"
+    @uv run python ./scripts/validate_case_layout.py
+    @echo "{{BOLD}}Materializing generated and acquired artifacts...{{NORMAL}}"
+    just generate-data
+    just acquire-3dbag
+    just acquire-basisvoorziening-3d
+    @echo "{{BOLD}}Building release snapshot...{{NORMAL}}"
+    uv run python ./scripts/build_release.py --version {{VERSION}} --output {{OUTPUT}}
+
+# Remove generated case data, acquired artifacts, generated docs pages, and the built site.
 clean:
     rm -rf artifacts/generated
     rm -rf artifacts/acquired
-    rm -f artifacts/benchmark-index.json
-    rm -f artifacts/correctness-index.json
     rm -f catalog/cases.json
     rm -rf docs/artifacts docs/cases docs/catalog docs/pipelines docs/reference docs/repository docs/schemas
     rm -rf site

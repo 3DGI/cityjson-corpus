@@ -1,0 +1,198 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  # Pinned build and consumer tools; never resolve "latest".
+  CITYJSON_RS_REF: a89a1cc5977c72886fb981a6b4fabce6d467df87
+  GEODEPOT_REF: 1.0.9
+  GEODEPOT_API_TAG: v1.2.0
+  CJVAL_VERSION: 0.9.0
+  CJIO_VERSION: 0.10.1
+
+jobs:
+  publish:
+    name: Publish corpus release
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: cityjson-corpus
+
+    steps:
+      - name: Validate release tag
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          if [[ ! "${tag}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "refusing to publish non-semantic tag: ${tag}" >&2
+            exit 1
+          fi
+          echo "VERSION=${tag#v}" >> "$GITHUB_ENV"
+          echo "STAGING=_staging/${tag#v}-${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
+
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          path: cityjson-corpus
+
+      - name: Check out cityjson-rs
+        uses: actions/checkout@v4
+        with:
+          repository: 3DGI/cityjson-rs
+          ref: ${{ env.CITYJSON_RS_REF }}
+          path: cityjson-rs
+
+      - name: Check out Geodepot
+        uses: actions/checkout@v4
+        with:
+          repository: 3DBAG/geodepot
+          ref: ${{ env.GEODEPOT_REF }}
+          path: geodepot
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install just
+        uses: extractions/setup-just@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+
+      - name: Install pixi
+        run: |
+          curl -fsSL https://pixi.sh/install | sh
+          echo "${HOME}/.pixi/bin" >> "$GITHUB_PATH"
+
+      - name: Install pinned cjval and cjio
+        run: |
+          cargo install --locked "cjval@${CJVAL_VERSION}" --features=build-binary
+          uv tool install "cjio==${CJIO_VERSION}"
+          echo "$(uv tool dir)/bin" >> "$GITHUB_PATH"
+
+      - name: Install pinned Geodepot
+        run: |
+          pixi install --manifest-path "${GITHUB_WORKSPACE}/geodepot"
+          env_prefix="${GITHUB_WORKSPACE}/geodepot/.pixi/envs/default"
+          echo "GEODEPOT_BIN=${env_prefix}/bin/geodepot" >> "$GITHUB_ENV"
+          echo "PROJ_DATA=${env_prefix}/share/proj" >> "$GITHUB_ENV"
+          echo "GDAL_DATA=${env_prefix}/share/gdal" >> "$GITHUB_ENV"
+
+      - name: Install pinned geodepot-get
+        run: |
+          base="https://github.com/3DBAG/geodepot-api/releases/download/${GEODEPOT_API_TAG}"
+          curl -fsSL -o geodepot-get "${base}/geodepot-get-x64-linux-static"
+          curl -fsSL -o SHA256SUMS "${base}/SHA256SUMS"
+          grep "geodepot-get-x64-linux-static" SHA256SUMS | sha256sum -c -
+          chmod +x geodepot-get
+          sudo mv geodepot-get /usr/local/bin/geodepot-get
+
+      - name: Sync environment
+        run: uv sync --frozen
+
+      - name: Verify tag matches corpus version
+        run: |
+          corpus="$(uv run python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          if [[ "${corpus}" != "${VERSION}" ]]; then
+            echo "tag v${VERSION} does not match corpus version ${corpus}" >&2
+            exit 1
+          fi
+
+      - name: Lint
+        run: just lint
+
+      - name: Run unit tests
+        run: just test
+
+      - name: Build release snapshot
+        run: |
+          release="${RUNNER_TEMP}/release"
+          just build-release "${VERSION}" "${release}"
+          echo "RELEASE=${release}" >> "$GITHUB_ENV"
+
+      - name: Verify lock targets the public release URL
+        run: |
+          base="${{ secrets.CORPUS_PUBLIC_BASE_URL }}"
+          expected="${base}/releases/v${VERSION}"
+          lock_remote="$(jq -r .remote "${RELEASE}/cityjson-corpus.lock")"
+          if [[ "${lock_remote}" != "${expected}" ]]; then
+            echo "lock remote ${lock_remote} does not match ${expected}" >&2
+            exit 1
+          fi
+
+      - name: Write deploy key
+        run: |
+          key="${RUNNER_TEMP}/corpus-deploy-key"
+          printf '%s\n' "${{ secrets.CORPUS_DEPLOY_SSH_KEY }}" > "${key}"
+          chmod 600 "${key}"
+          echo "DEPLOY_KEY=${key}" >> "$GITHUB_ENV"
+
+      - name: Upload snapshot to staging
+        run: |
+          target="${{ secrets.CORPUS_DEPLOY_USER }}@${{ secrets.CORPUS_DEPLOY_HOST }}"
+          root="${{ secrets.CORPUS_DEPLOY_ROOT }}"
+          ssh -i "${DEPLOY_KEY}" -o StrictHostKeyChecking=accept-new "${target}" "mkdir -p '${root}/${STAGING}'"
+          rsync -a --delete -e "ssh -i ${DEPLOY_KEY} -o StrictHostKeyChecking=accept-new" \
+            "${RELEASE}/" "${target}:${root}/${STAGING}/"
+
+      - name: Verify staged release through geodepot-get
+        run: |
+          base="${{ secrets.CORPUS_PUBLIC_BASE_URL }}"
+          index_sha="$(jq -r .index_sha256 "${RELEASE}/cityjson-corpus.lock")"
+          jq -n \
+            --arg version "${VERSION}" \
+            --arg remote "${base}/${STAGING}" \
+            --arg index_sha256 "${index_sha}" \
+            '{version: $version, remote: $remote, index_sha256: $index_sha256}' \
+            > "${RUNNER_TEMP}/staging.lock"
+          cache="${RUNNER_TEMP}/corpus-cache"
+          rm -rf "${cache}"
+          root1="$(geodepot-get prepare --lock "${RUNNER_TEMP}/staging.lock" --suite all --cache "${cache}")"
+          root2="$(geodepot-get prepare --lock "${RUNNER_TEMP}/staging.lock" --suite all --cache "${cache}")"
+          if [[ "${root1}" != "${root2}" ]]; then
+            echo "second prepare resolved a different root: ${root1} vs ${root2}" >&2
+            exit 1
+          fi
+          geodepot-get prepare --lock "${RUNNER_TEMP}/staging.lock" --suite correctness --cache "${cache}"
+          geodepot-get prepare --lock "${RUNNER_TEMP}/staging.lock" --suite workloads --cache "${cache}"
+          geodepot-get prepare --lock "${RUNNER_TEMP}/staging.lock" --suite all --cache "${cache}" --offline
+
+      - name: Promote staging to the release path
+        run: |
+          target="${{ secrets.CORPUS_DEPLOY_USER }}@${{ secrets.CORPUS_DEPLOY_HOST }}"
+          root="${{ secrets.CORPUS_DEPLOY_ROOT }}"
+          release_dir="${root}/releases/v${VERSION}"
+          ssh -i "${DEPLOY_KEY}" "${target}" "test ! -e '${release_dir}'"
+          ssh -i "${DEPLOY_KEY}" "${target}" "mv '${root}/${STAGING}' '${release_dir}'"
+          ssh -i "${DEPLOY_KEY}" "${target}" "chmod -R a-w '${release_dir}'"
+
+      - name: Verify the public release
+        run: |
+          base="${{ secrets.CORPUS_PUBLIC_BASE_URL }}"
+          public="${base}/releases/v${VERSION}"
+          curl -fsSL "${public}/release.json" -o "${RUNNER_TEMP}/public-release.json"
+          diff "${RUNNER_TEMP}/public-release.json" "${RELEASE}/release.json"
+          curl -fsSL "${public}/cityjson-corpus.lock" -o "${RUNNER_TEMP}/public-lock.json"
+          diff "${RUNNER_TEMP}/public-lock.json" "${RELEASE}/cityjson-corpus.lock"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "${RELEASE}"
+          sha256sum release.json cityjson-corpus.lock > SHA256SUMS
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "CityJSON corpus ${GITHUB_REF_NAME}" \
+            --generate-notes \
+            release.json cityjson-corpus.lock SHA256SUMS

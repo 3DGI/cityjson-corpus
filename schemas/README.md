@@ -9,6 +9,7 @@ The main schema files are:
 - [case.schema.json](case.schema.json)
 - [invariants.schema.json](invariants.schema.json)
 - [acquisition.schema.json](acquisition.schema.json)
+- [release.schema.json](release.schema.json)
 - [cityjson-fake-manifest.schema.json](cityjson-fake-manifest.schema.json)
 
 `cases/` contains the actual JSON files. `schemas/` explains what shape those
@@ -45,6 +46,21 @@ listed here, tools should read it with the meaning given below.
 | Field  | Values                 | Meaning                                                                                                                                                                                                                                |
 |--------|------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `kind` | `positive`, `negative` | `positive` means the fixture is expected to be accepted and satisfy the listed checks. `negative` means the fixture is expected to be rejected, so the invariants file must also name the input fixture and expected rejection result. |
+
+### Release Schema
+
+`release.schema.json` describes `release.json`, the immutable distribution
+index of a corpus release snapshot. It does not duplicate per-artifact
+integrity values: archive paths and checksums are read from the verified
+Geodepot index at `.geodepot/index.geojson`.
+
+| Field             | Values                                  | Meaning                                                                                                                                                                 |
+|-------------------|-----------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `status`          | `complete`                              | The snapshot is fully built and verified. A release root must never be published with any other status.                                                              |
+| `suites`          | `correctness`, `workloads`, `all`       | `correctness` lists every included conformance, invalid, and operation case, `workloads` lists every included workload case, and `all` is the union of the two.                       |
+| `cases`           | map of case ID to case record           | Each record carries the Geodepot `casespec` (`<case-id>/payload`), the resolved case metadata, and the payload-relative invariant and artifact paths.                                 |
+| `excluded_cases`  | list of `{id, reason}`                  | Acquired cases that are not redistributable or have no single canonical output. They stay in source metadata but are omitted from every suite.                                       |
+| `licenses`        | list of `{license, attribution, cases}` | Every included case is covered by exactly one record. Repository-authored cases use the repository data license; acquired cases use the license and attribution recorded in their acquisition manifest. |
 
 ## How To Change It
 

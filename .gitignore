@@ -17,5 +17,6 @@ __pycache__/
 .idea
 artifacts/generated/
 artifacts/acquired/
-artifacts/benchmark-index.json
-artifacts/correctness-index.json
+
+# repowise owner-digest key (local)
+.repowise/events.key

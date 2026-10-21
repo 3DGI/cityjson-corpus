@@ -1,16 +1,18 @@
 {
   "dataset": "Basisvoorziening 3D",
   "id": "io_basisvoorziening_3d_cityjson",
-  "license": "Use the upstream PDOK / Kadaster 3D Basisvoorziening terms (CC BY 4.0).",
+  "license": "CC-BY-4.0",
   "notes": "Monolithic real-geometry Basisvoorziening 3D case stored as a whole CityJSON file. It complements the 3DBAG baseline with a larger terrain-inclusive Dutch tile acquired through the PDOK OGC API for the published 2022 collection.",
   "outputs": [
     {
-      "derivation": "acquired",
+      "attribution": "3D Basisvoorziening by Kadaster, provided through PDOK, licensed under CC BY 4.0 (https://api.pdok.nl/kadaster/3d-basisvoorziening/ogc/v1).",
       "byte_size": null,
       "checksum": null,
+      "derivation": "acquired",
+      "license": "CC-BY-4.0",
       "path": "artifacts/acquired/basisvoorziening-3d/2022/3d_volledig_84000_450000.city.json",
-      "published": true,
       "producer": "upstream",
+      "redistributable": true,
       "representation": "cityjson",
       "validation_role": "canonical"
     }
@@ -27,5 +29,5 @@
   "status": "published",
   "upstream_url": "https://api.pdok.nl/kadaster/3d-basisvoorziening/ogc/v1/collections/basisbestand_gebouwen_terreinen/items?f=json&limit=1000",
   "upstream_version": "2022",
-  "version": 2
+  "version": 3
 }
